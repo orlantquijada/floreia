@@ -1,0 +1,15 @@
+{
+  "name": "@floreia/oxlint-config",
+  "type": "module",
+  "module": "index.ts",
+  "dependencies": {
+    "oxlint": "^1.66.0",
+    "ultracite": "^7.7.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
