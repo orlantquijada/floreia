@@ -34,9 +34,9 @@ const footerAddress = [
 ];
 ---
 
-<footer class="bg-forest text-shade">
+<footer class="bg-forest text-shade grain">
   <div
-    class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 text-center md:grid-cols-4"
+    class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-6 py-24 text-center md:grid-cols-4"
   >
     <div>
       <Image
@@ -55,8 +55,8 @@ const footerAddress = [
 
     {
       footerColumns.map((col) => (
-        <div class="md:pt-16">
-          <h4 class="text-accent mb-10 text-sm tracking-[0.2em] uppercase">
+        <div>
+          <h4 class="text-accent after:bg-accent/60 relative mb-10 inline-block pb-3 text-sm tracking-[0.2em] uppercase after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-10 after:-translate-x-1/2">
             {col.title}
           </h4>
           <ul class="space-y-3">
@@ -75,8 +75,10 @@ const footerAddress = [
       ))
     }
 
-    <div class="md:pt-16">
-      <h4 class="text-accent mb-10 text-sm tracking-[0.2em] uppercase">
+    <div>
+      <h4
+        class="text-accent after:bg-accent/60 relative mb-10 inline-block pb-3 text-sm tracking-[0.2em] uppercase after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-10 after:-translate-x-1/2"
+      >
         Follow Us
       </h4>
       <div class="flex justify-center gap-6">

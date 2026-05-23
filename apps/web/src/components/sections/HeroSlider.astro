@@ -45,7 +45,10 @@ const slides: Slide[] = sources.map((src, i) => ({
 }));
 ---
 
-<section class="group relative h-[80dvh] w-full overflow-hidden" id="hero">
+<section
+  class="group grain relative h-[80dvh] w-full overflow-hidden"
+  id="hero"
+>
   <div class="relative h-full" id="hero-slides">
     {
       slides.map((slide, i) => (
@@ -65,7 +68,7 @@ const slides: Slide[] = sources.map((src, i) => ({
             widths={[768, 1280, 1920, 2560]}
           />
           {slide.overlay && (
-            <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-black/50 via-black/20 to-black/50 text-center text-white">
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-linear-to-b from-black/50 via-black/20 to-black/50 text-center text-white">
               <h2 class="mb-8 font-serif text-5xl font-light tracking-tight md:text-7xl">
                 {slide.overlay.heading}
               </h2>
