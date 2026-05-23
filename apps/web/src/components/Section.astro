@@ -1,0 +1,25 @@
+---
+type Bg = "white" | "shade" | "forest";
+
+type Props = {
+  id?: string;
+  bg?: Bg;
+  class?: string;
+};
+
+const { id, bg = "white", class: className } = Astro.props;
+
+const bgMap: Record<Bg, string> = {
+  white: "bg-white",
+  shade: "bg-shade",
+  forest: "bg-forest text-shade",
+};
+
+const sectionClass = [bgMap[bg], className].filter(Boolean).join(" ");
+---
+
+<section class:list={sectionClass} id={id}>
+  <div class="mx-auto max-w-7xl px-6 py-24">
+    <slot />
+  </div>
+</section>

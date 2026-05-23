@@ -14,7 +14,18 @@ const astroLangOptions = astroConfigs["flat/base"].find((cfg) =>
 
 // eslint-disable-next-line import-x/no-anonymous-default-export
 export default [
-  { ignores: ["**/*.json", "index.ts"] },
+  {
+    ignores: [
+      "**/*.json",
+      "index.ts",
+      "**/dist/**",
+      "**/out/**",
+      "**/.astro/**",
+      "**/coverage/**",
+      "**/.cache/**",
+      "**/*.tsbuildinfo",
+    ],
+  },
   ...core,
   ...astro,
   {

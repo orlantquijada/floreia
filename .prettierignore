@@ -1,0 +1,8 @@
+dist
+out
+.astro
+coverage
+.cache
+*.tsbuildinfo
+*.tgz
+node_modules

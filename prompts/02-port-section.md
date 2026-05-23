@@ -28,7 +28,7 @@ Steps:
 
 6. Match the reference visually: typography weights, letter-spacing on uppercase headings (`tracking-widest` or `tracking-[0.2em]`), gold accent on links/CTAs, 24px content padding, max-w-7xl, generous vertical rhythm (py-20 / py-24).
 
-7. Run `pnpm --filter web build`. Fix any errors. Report:
+7. Run `bun run --filter web build`. Fix any errors. Report:
    - Files created
    - Files modified
    - Assets copied
