@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  overflow-x: clip;
+}
+
 @theme {
   --color-accent: #b9a16b;
   --color-dark: #282828;
