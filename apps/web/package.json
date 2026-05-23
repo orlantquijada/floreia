@@ -1,15 +1,35 @@
 {
   "name": "@floreia/web",
-  "private": true,
+  "version": "0.0.1",
   "type": "module",
-  "module": "index.ts",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
   "dependencies": {
-    "@floreia/utils": "workspace:*"
+    "@astrojs/react": "^5.0.5",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^6.3.7",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tailwindcss": "^4.3.0",
+    "date-fns": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@floreia/oxlint-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "oxfmt": "^0.51.0",
+    "oxlint": "^1.66.0",
+    "ultracite": "7.7.0"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
