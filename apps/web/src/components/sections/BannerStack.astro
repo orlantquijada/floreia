@@ -1,0 +1,137 @@
+---
+import Section from "../Section.astro";
+
+type Banner = {
+  title: string;
+  cta: string;
+  href: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+const leftColumn: Banner[] = [
+  {
+    title: "Material Innovation",
+    cta: "Read More",
+    href: "#material-innovation",
+    src: "/images/material-innovation.jpg",
+    alt: "Floreia material innovation",
+    width: 2560,
+    height: 1830,
+  },
+  {
+    title: "Our Story",
+    cta: "Read More",
+    href: "#our-story",
+    src: "/images/our-story.jpg",
+    alt: "Floreia our story",
+    width: 2560,
+    height: 1707,
+  },
+  {
+    title: "Table Accessories",
+    cta: "View More",
+    href: "#",
+    src: "/images/table-accessories.jpg",
+    alt: "Floreia table accessories",
+    width: 2010,
+    height: 1440,
+  },
+  {
+    title: "Bridal Set",
+    cta: "View More",
+    href: "#",
+    src: "/images/bridal-set.jpg",
+    alt: "Floreia bridal set",
+    width: 2560,
+    height: 1955,
+  },
+];
+
+const rightColumn: Banner[] = [
+  {
+    title: "Our Favorites",
+    cta: "Read More",
+    href: "#",
+    src: "/images/our-favorites.jpg",
+    alt: "Floreia fashion accessories",
+    width: 1698,
+    height: 1989,
+  },
+  {
+    title: "Dividers",
+    cta: "View More",
+    href: "#",
+    src: "/images/dividers.jpg",
+    alt: "Floreia dividers",
+    width: 1707,
+    height: 2560,
+  },
+];
+---
+
+<Section bg="white">
+  <div class="grid gap-10.5 md:grid-cols-2">
+    <div class="flex flex-col gap-10.5">
+      {
+        leftColumn.map((banner) => (
+          <a
+            class="group relative block overflow-hidden"
+            href={banner.href}
+            style={`aspect-ratio: ${banner.width} / ${banner.height}`}
+          >
+            <img
+              alt={banner.alt}
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              decoding="async"
+              height={banner.height}
+              loading="lazy"
+              src={banner.src}
+              width={banner.width}
+            />
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/25 text-center">
+              <h2 class="mb-6 font-serif text-3xl tracking-widest text-white uppercase md:text-4xl">
+                {banner.title}
+              </h2>
+              <span class="border-accent text-accent group-hover:bg-accent border px-8 py-3 text-sm tracking-widest uppercase transition group-hover:text-white">
+                {banner.cta}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-10.5">
+      {
+        rightColumn.map((banner) => (
+          <a
+            class="group relative block flex-1 overflow-hidden"
+            href={banner.href}
+            style={`aspect-ratio: ${banner.width} / ${banner.height}`}
+          >
+            <img
+              alt={banner.alt}
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              decoding="async"
+              height={banner.height}
+              loading="lazy"
+              src={banner.src}
+              width={banner.width}
+            />
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/25 text-center">
+              <h2 class="mb-6 font-serif text-3xl tracking-widest text-white uppercase md:text-4xl">
+                {banner.title}
+              </h2>
+              <span class="border-accent text-accent group-hover:bg-accent border px-8 py-3 text-sm tracking-widest uppercase transition group-hover:text-white">
+                {banner.cta}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Section>

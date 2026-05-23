@@ -1,0 +1,62 @@
+---
+import Section from "../Section.astro";
+
+type Product = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+const products: Product[] = [
+  {
+    src: "/images/featured-wall-decors.jpg",
+    alt: "Floreia wall decors",
+    width: 1024,
+    height: 1024,
+  },
+  {
+    src: "/images/featured-fashion-accessories.jpg",
+    alt: "Floreia fashion accessories",
+    width: 683,
+    height: 1024,
+  },
+  {
+    src: "/images/featured-bp21.jpg",
+    alt: "Floreia woven craft",
+    width: 1024,
+    height: 782,
+  },
+];
+---
+
+<Section bg="shade" id="products">
+  <div class="mx-auto mb-12 max-w-3xl text-center">
+    <h2 class="text-dark mb-6 font-serif text-3xl tracking-widest uppercase">
+      Featured Products
+    </h2>
+    <p class="text-body leading-relaxed">
+      Our ethical sourcing measures prolong the life of waste turned abundant
+      resources by turning them into high-value heirlooms of beauty.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-[5px] md:grid-cols-3">
+    {
+      products.map((p) => (
+        <div class="group relative aspect-square overflow-hidden">
+          <img
+            alt={p.alt}
+            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            decoding="async"
+            height={p.height}
+            loading="lazy"
+            src={p.src}
+            width={p.width}
+          />
+          <div class="absolute inset-0 bg-black/30 opacity-0 transition group-hover:opacity-100" />
+        </div>
+      ))
+    }
+  </div>
+</Section>

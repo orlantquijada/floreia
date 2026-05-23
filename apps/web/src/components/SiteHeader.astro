@@ -1,0 +1,116 @@
+---
+type NavLink = { label: string; href: string };
+
+const navLinks: NavLink[] = [
+  { label: "Home", href: "#" },
+  { label: "Material Innovation", href: "#material-innovation" },
+  { label: "Products", href: "#products" },
+  { label: "Our Story", href: "#our-story" },
+  { label: "Shows & Events", href: "#" },
+  { label: "FAQ", href: "#" },
+  { label: "Connect with Us", href: "#visit" },
+];
+---
+
+<header
+  class="border-subtle sticky top-0 z-50 h-22.5 border-b bg-white"
+  id="site-header"
+>
+  <div class="mx-auto grid h-full max-w-7xl grid-cols-3 items-center px-6">
+    <div class="flex justify-start">
+      <button
+        aria-controls="site-menu"
+        aria-expanded="false"
+        aria-label="Toggle menu"
+        class="text-dark hover:text-accent flex items-center gap-2 transition"
+        id="menu-btn"
+        type="button"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <line x1="3" x2="21" y1="6" y2="6"></line>
+          <line x1="3" x2="21" y1="12" y2="12"></line>
+          <line x1="3" x2="21" y1="18" y2="18"></line>
+        </svg>
+        <span class="hidden text-sm tracking-widest uppercase md:inline">
+          Menu
+        </span>
+      </button>
+    </div>
+
+    <div class="flex justify-center">
+      <a aria-label="Floreia home" href="/" rel="home">
+        <img
+          alt="Floreia"
+          class="h-12 w-auto md:h-14"
+          decoding="sync"
+          fetchpriority="high"
+          height={120}
+          loading="eager"
+          src="/images/floreia-green-logo.png"
+          width={500}
+        />
+      </a>
+    </div>
+
+    <div class="flex justify-end">
+      <button
+        aria-label="Search"
+        class="text-dark hover:text-accent flex items-center gap-2 transition"
+        type="button"
+      >
+        <span class="hidden text-sm tracking-widest uppercase md:inline">
+          Search
+        </span>
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="border-subtle hidden border-b bg-white" id="site-menu">
+  <nav class="mx-auto flex max-w-7xl flex-col px-6 py-4">
+    {
+      navLinks.map((link) => (
+        <a
+          class="border-subtle text-dark hover:text-accent border-b py-3 text-sm tracking-widest uppercase transition last:border-b-0"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("site-menu");
+    if (!(btn && menu)) return;
+    btn.addEventListener("click", () => {
+      const open = menu.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  })();
+</script>

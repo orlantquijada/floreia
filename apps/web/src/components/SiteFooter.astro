@@ -1,0 +1,126 @@
+---
+type Column = { title: string; links: { label: string; href: string }[] };
+
+const footerColumns: Column[] = [
+  {
+    title: "Meet Floreia",
+    links: [
+      { label: "Products", href: "#products" },
+      { label: "Material Innovation", href: "#material-innovation" },
+      { label: "Our Story", href: "#our-story" },
+      { label: "Shows & Events", href: "#" },
+      { label: "Connect with Us", href: "#visit" },
+    ],
+  },
+  {
+    title: "Customer Care",
+    links: [
+      { label: "FAQ", href: "#" },
+      { label: "Terms & Conditions", href: "#" },
+      { label: "Privacy Policy", href: "#" },
+    ],
+  },
+];
+
+const footerAddress = [
+  "Area 77 - P. Remedio Street,",
+  "Banilad, Mandaue City,",
+  "Cebu, Philippines 6014",
+  "Open 8:00 AM - 5:00 PM (PST)",
+  "Contact (632) 520-9523",
+];
+---
+
+<footer class="bg-forest text-shade">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 text-center md:grid-cols-4"
+  >
+    <div>
+      <img
+        alt="Floreia"
+        class="mx-auto mb-6"
+        decoding="async"
+        height={113}
+        loading="lazy"
+        src="/images/floreia-gold.png"
+        width={186}
+      />
+      <address class="text-shade/90 space-y-1 text-sm leading-7 not-italic">
+        {footerAddress.map((line) => <p>{line}</p>)}
+      </address>
+    </div>
+
+    {
+      footerColumns.map((col) => (
+        <div class="md:pt-16">
+          <h4 class="text-accent mb-10 text-sm tracking-[0.2em] uppercase">
+            {col.title}
+          </h4>
+          <ul class="space-y-3">
+            {col.links.map((l) => (
+              <li>
+                <a
+                  class="text-shade/90 hover:text-accent text-sm transition"
+                  href={l.href}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <div class="md:pt-16">
+      <h4 class="text-accent mb-10 text-sm tracking-[0.2em] uppercase">
+        Follow Us
+      </h4>
+      <div class="flex justify-center gap-6">
+        <a
+          aria-label="Facebook"
+          class="text-shade hover:text-accent transition"
+          href="https://www.facebook.com/floreiafashion/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <svg
+            class="h-7 w-7"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+            ></path>
+          </svg>
+        </a>
+        <a
+          aria-label="Instagram"
+          class="text-shade hover:text-accent transition"
+          href="https://www.instagram.com/floreiafashion/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <svg
+            class="h-7 w-7"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12,4.622c2.403,0,2.688,0.009,3.637,0.052c0.877,0.04,1.354,0.187,1.671,0.31c0.42,0.163,0.72,0.358,1.035,0.673 c0.315,0.315,0.51,0.615,0.673,1.035c0.123,0.317,0.27,0.794,0.31,1.671c0.043,0.949,0.052,1.234,0.052,3.637 s-0.009,2.688-0.052,3.637c-0.04,0.877-0.187,1.354-0.31,1.671c-0.163,0.42-0.358,0.72-0.673,1.035 c-0.315,0.315-0.615,0.51-1.035,0.673c-0.317,0.123-0.794,0.27-1.671,0.31c-0.949,0.043-1.233,0.052-3.637,0.052 s-2.688-0.009-3.637-0.052c-0.877-0.04-1.354-0.187-1.671-0.31c-0.42-0.163-0.72-0.358-1.035-0.673 c-0.315-0.315-0.51-0.615-0.673-1.035c-0.123-0.317-0.27-0.794-0.31-1.671C4.631,14.688,4.622,14.403,4.622,12 s0.009-2.688,0.052-3.637c0.04-0.877,0.187-1.354,0.31-1.671c0.163-0.42,0.358-0.72,0.673-1.035 c0.315-0.315,0.615-0.51,1.035-0.673c0.317-0.123,0.794-0.27,1.671-0.31C9.312,4.631,9.597,4.622,12,4.622 M12,3 C9.556,3,9.249,3.01,8.289,3.054C7.331,3.098,6.677,3.25,6.105,3.472C5.513,3.702,5.011,4.01,4.511,4.511 c-0.5,0.5-0.808,1.002-1.038,1.594C3.25,6.677,3.098,7.331,3.054,8.289C3.01,9.249,3,9.556,3,12c0,2.444,0.01,2.751,0.054,3.711 c0.044,0.958,0.196,1.612,0.418,2.185c0.23,0.592,0.538,1.094,1.038,1.594c0.5,0.5,1.002,0.808,1.594,1.038 c0.572,0.222,1.227,0.375,2.185,0.418C9.249,20.99,9.556,21,12,21s2.751-0.01,3.711-0.054c0.958-0.044,1.612-0.196,2.185-0.418 c0.592-0.23,1.094-0.538,1.594-1.038c0.5-0.5,0.808-1.002,1.038-1.594c0.222-0.572,0.375-1.227,0.418-2.185 C20.99,14.751,21,14.444,21,12s-0.01-2.751-0.054-3.711c-0.044-0.958-0.196-1.612-0.418-2.185c-0.23-0.592-0.538-1.094-1.038-1.594 c-0.5-0.5-1.002-0.808-1.594-1.038c-0.572-0.222-1.227-0.375-2.185-0.418C14.751,3.01,14.444,3,12,3L12,3z M12,7.378 c-2.552,0-4.622,2.069-4.622,4.622S9.448,16.622,12,16.622s4.622-2.069,4.622-4.622S14.552,7.378,12,7.378z M12,15 c-1.657,0-3-1.343-3-3s1.343-3,3-3s3,1.343,3,3S13.657,15,12,15z M16.804,6.116c-0.596,0-1.08,0.484-1.08,1.08 s0.484,1.08,1.08,1.08c0.596,0,1.08-0.484,1.08-1.08S17.401,6.116,16.804,6.116z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-shade/60 border-t border-white/10 py-6 text-center text-xs">
+    &copy;2022 Floreia.com. Powered by{" "}
+    <a class="hover:text-accent transition" href="#">
+      Eyeanventures Webdesign
+    </a>
+  </div>
+</footer>
