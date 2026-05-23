@@ -1,1 +1,1 @@
-console.log("Hello via Bun!");
+export type Awaitable<T> = T | PromiseLike<T>;
