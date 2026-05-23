@@ -13,6 +13,9 @@
     },
     "apps/web": {
       "name": "@floreia/web",
+      "dependencies": {
+        "@floreia/utils": "workspace:*",
+      },
       "devDependencies": {
         "@types/bun": "latest",
       },
