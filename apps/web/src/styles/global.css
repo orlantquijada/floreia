@@ -10,5 +10,6 @@
   --color-shade: #f8f8f8;
   --color-subtle: #eee;
   --font-sans: var(--font-jost), system-ui, sans-serif;
-  --font-serif: var(--font-jost), serif;
+  --font-serif: var(--font-fraunces), "Cormorant Garamond", georgia, serif;
+  --font-display-italic: var(--font-newsreader), georgia, serif;
 }

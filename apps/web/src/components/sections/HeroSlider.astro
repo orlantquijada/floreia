@@ -65,12 +65,12 @@ const slides: Slide[] = sources.map((src, i) => ({
             widths={[768, 1280, 1920, 2560]}
           />
           {slide.overlay && (
-            <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/30 text-center text-white">
-              <h2 class="mb-6 font-serif text-5xl font-light tracking-wide md:text-7xl">
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-black/50 via-black/20 to-black/50 text-center text-white">
+              <h2 class="mb-8 font-serif text-5xl font-light tracking-tight md:text-7xl">
                 {slide.overlay.heading}
               </h2>
               <a
-                class="border-accent text-accent hover:bg-accent border px-8 py-3 text-sm tracking-widest uppercase transition hover:text-white"
+                class="border-accent text-accent hover:bg-accent border px-8 py-3 text-sm tracking-widest uppercase transition-all duration-500 hover:tracking-[0.25em] hover:text-white"
                 href={slide.overlay.href}
               >
                 {slide.overlay.cta}
