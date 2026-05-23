@@ -1,0 +1,1736 @@
+---
+import { Image, Font } from "astro:assets";
+import BaseLayout from "../layouts/base-layout.astro";
+
+import slide01 from "../assets/images/hero/slide-01.jpg";
+import slide04 from "../assets/images/hero/slide-04.jpg";
+import slide07 from "../assets/images/hero/slide-07.jpg";
+import materialInnovation from "../assets/images/material-innovation.jpg";
+import ourStory from "../assets/images/our-story.jpg";
+import tableAccessories from "../assets/images/table-accessories.jpg";
+import bridalSet from "../assets/images/bridal-set.jpg";
+import ourFavorites from "../assets/images/our-favorites.jpg";
+import dividers from "../assets/images/dividers.jpg";
+import wallDecors from "../assets/images/featured-wall-decors.jpg";
+import fashionAccessories from "../assets/images/featured-fashion-accessories.jpg";
+import bp21 from "../assets/images/featured-bp21.jpg";
+import visitImage from "../assets/images/visit-us.jpg";
+
+const heroSlides = [slide01, slide07, slide04];
+
+const indexEntries = [
+  {
+    n: "01",
+    label: "Abaca Fiber",
+    sub: "Musa textilis",
+    year: "Catanduanes ’23",
+  },
+  { n: "02", label: "Hand-Loom", sub: "Inabel weave", year: "Vigan ’23" },
+  { n: "03", label: "Plant Dye", sub: "Indigo · annatto", year: "Cebu ’24" },
+  { n: "04", label: "Atelier", sub: "Banilad workshop", year: "Mandaue ’24" },
+  { n: "05", label: "Heirloom", sub: "Five-piece sets", year: "Manila ’24" },
+];
+
+const marqueeWords = [
+  "Habi",
+  "Inabel",
+  "Banig",
+  "Piña",
+  "Abacá",
+  "Inayaw",
+  "Sinamay",
+  "Pinukpok",
+];
+
+const lookbook = [
+  {
+    src: wallDecors,
+    plate: "Plate I",
+    title: "Tessellated Wall Reliefs",
+    note: "Hand-knotted abaca · 1.2m × 1.8m",
+    year: "MMXXIII",
+  },
+  {
+    src: fashionAccessories,
+    plate: "Plate II",
+    title: "Sinamay Foulards",
+    note: "Loom-woven · plant-dyed",
+    year: "MMXXIII",
+  },
+  {
+    src: bp21,
+    plate: "Plate III",
+    title: "Heritage Vessels",
+    note: "Coiled fiber over rattan core",
+    year: "MMXXIV",
+  },
+  {
+    src: bridalSet,
+    plate: "Plate IV",
+    title: "Ceremonial Set № V",
+    note: "Bridal commission · five-piece",
+    year: "MMXXIV",
+  },
+  {
+    src: tableAccessories,
+    plate: "Plate V",
+    title: "Plein-Air Service",
+    note: "Banig placemat · linen napkin",
+    year: "MMXXIV",
+  },
+  {
+    src: ourFavorites,
+    plate: "Plate VI",
+    title: "Atelier Selects",
+    note: "Curator’s seasonal pick",
+    year: "MMXXIV",
+  },
+];
+
+const specimenCallouts = [
+  { x: "18%", y: "22%", lbl: "01", text: "Bast layer · 0.4mm" },
+  { x: "62%", y: "44%", lbl: "02", text: "Twist · 14° helical" },
+  { x: "28%", y: "70%", lbl: "03", text: "Bloom · seed-oil rub" },
+];
+
+const dossier = [
+  ["Fibre", "Musa textilis (abacá)"],
+  ["Origin", "Catanduanes · Bicol Region"],
+  ["Process", "Hand-stripped · sun-cured"],
+  ["Loom", "Pedal · single-shuttle"],
+  ["Dye", "Indigo · annatto · narra"],
+  ["Atelier", "P. Remedio St, Mandaue"],
+  ["Founded", "Anno Domini MMXXII"],
+  ["Coordinates", "10.3326° N · 123.9405° E"],
+];
+---
+
+<BaseLayout
+  bodyClass="bg-bone text-ink font-display antialiased"   title="Floreia — Atelier of Abacá · Field Journal"
+>
+  <Fragment slot="head">
+    <Font cssVariable="--font-fraunces" preload />
+    <Font cssVariable="--font-dm-mono" preload />
+    <Font cssVariable="--font-newsreader" />
+  </Fragment>
+
+  <!-- Grain overlay -->
+  <div aria-hidden="true" class="grain-overlay"></div>
+
+  <!-- Cursor disc (photo zones) -->
+  <div aria-hidden="true" class="cursor-disc" id="cursor-disc">View</div>
+
+  <!-- ─────────── TOP BAR ─────────── -->
+  <header class="topbar">
+    <div class="topbar__cell topbar__cell--left">
+      <span class="mono">N° 01 — Atelier</span>
+    </div>
+    <div class="topbar__cell topbar__cell--center">
+      <span class="brandmark">Floreia</span>
+      <span class="mono brandmark__sub">Field Journal · Vol. III</span>
+    </div>
+    <div class="topbar__cell topbar__cell--right">
+      <span class="mono">Cebu · MMXXII</span>
+    </div>
+  </header>
+
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__stage" id="hero-stage">
+      {
+        heroSlides.map((src, i) => (
+          <div
+            class="hero__slide"
+            data-i={i}
+            style={i === 0 ? "opacity:1" : "opacity:0"}
+          >
+            <Image
+              alt={`Floreia atelier plate ${i + 1}`}
+              class="hero__img"
+              decoding={i === 0 ? "sync" : "async"}
+              fetchpriority={i === 0 ? "high" : "auto"}
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="100vw"
+              src={src}
+              widths={[768, 1280, 1920, 2560]}
+            />
+          </div>
+        ))
+      }
+      <div class="hero__vignette"></div>
+    </div>
+
+    <div class="hero__rail">
+      <span class="mono hero__rail-num">01 / 03</span>
+      <div class="hero__rail-bar"></div>
+      <span class="mono hero__rail-lbl">Plate · Spring</span>
+    </div>
+
+    <div class="hero__copy">
+      <div class="hero__overline mono">
+        An atelier of abacá — woven, dyed, and rested by hand in Cebu.
+      </div>
+      <h1 class="hero__title">
+        <span class="hero__word"
+          ><span class="r" style="--d:.05s">H</span><span
+            class="r"
+            style="--d:.10s">e</span
+          ><span class="r" style="--d:.15s">i</span><span
+            class="r"
+            style="--d:.20s">r</span
+          ><span class="r" style="--d:.25s">l</span><span
+            class="r"
+            style="--d:.30s">o</span
+          ><span class="r" style="--d:.35s">o</span><span
+            class="r"
+            style="--d:.40s">m</span
+          ><span class="r" style="--d:.45s">s</span></span
+        >
+        <span class="hero__amp"><em>&amp;</em></span>
+        <span class="hero__word hero__word--italic"
+          ><span class="r" style="--d:.55s">o</span><span
+            class="r"
+            style="--d:.60s">f</span
+          ><span class="r" style="--d:.70s">h</span><span
+            class="r"
+            style="--d:.75s">a</span
+          ><span class="r" style="--d:.80s">n</span><span
+            class="r"
+            style="--d:.85s">d</span
+          ></span
+        >
+      </h1>
+      <div class="hero__signature">
+        <span class="mono">— since MMXXII</span>
+        <a class="hero__cta" href="#manifesto"
+          ><span>Read the journal</span><span class="hero__cta-arrow">↓</span
+          ></a
+        >
+      </div>
+    </div>
+
+    <aside class="hero__sidetag">
+      <span class="mono">10°20′N · 123°56′E</span>
+      <span class="mono">Floreia · Atelier · Mandaue, Cebu</span>
+    </aside>
+  </section>
+
+  <!-- ─────────── MANIFESTO ─────────── -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto__rule">
+      <span class="mono">§</span><span class="mono">Manifesto — N° 02</span
+      ><span class="rule-line"></span><span class="mono">2026</span>
+    </div>
+
+    <div class="manifesto__grid">
+      <article class="manifesto__copy">
+        <p class="manifesto__lede">
+          <span class="dropcap">F</span>loreia is a workshop of abacá — a long,
+          lustrous fibre stripped by hand from <em>Musa textilis</em>, rested in
+          the lowland sun of Catanduanes, then carried by ferry and bus to a
+          quiet street in Mandaue. We do not manufacture. We <em>habi</em> — we weave
+          — and we let the loom remember what the field already knows.
+        </p>
+        <p class="manifesto__body">
+          Every piece here is the record of a season: a draught of rain that
+          thickened the bast, a grandmother’s preferred dye, a knot tied by a
+          daughter learning her mother’s tempo. We catalog the work the way a
+          botanist catalogs a press — by date, by parish, by hand.
+        </p>
+      </article>
+
+      <aside class="manifesto__index">
+        <h3 class="mono manifesto__index-title">Index</h3>
+        <ol class="manifesto__index-list">
+          {
+            indexEntries.map((e) => (
+              <li class="idx">
+                <span class="idx__n mono">{e.n}</span>
+                <span class="idx__label">{e.label}</span>
+                <span class="idx__sub">{e.sub}</span>
+                <span class="idx__year mono">{e.year}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ─────────── SPECIMEN ─────────── -->
+  <section class="specimen" id="specimen">
+    <div class="specimen__grid">
+      <div class="specimen__photo" data-cursor="zoom">
+        <Image
+          alt="Abacá fibre specimen close-up"
+          class="specimen__img"
+          decoding="async"
+          loading="lazy"
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          src={materialInnovation}
+          widths={[640, 960, 1280, 1920]}
+        />
+        {
+          specimenCallouts.map((c) => (
+            <div class="callout" style={`left:${c.x};top:${c.y}`}>
+              <span class="callout__dot" />
+              <span class="callout__line" />
+              <span class="callout__chip mono">
+                <span>{c.lbl}</span>
+                {c.text}
+              </span>
+            </div>
+          ))
+        }
+        <span class="specimen__plate mono"
+          >PLATE — Musa textilis · Bicol Region · Spring</span
+        >
+      </div>
+
+      <div class="specimen__notes">
+        <span class="mono specimen__eyebrow">N° 03 — Specimen</span>
+        <h2 class="specimen__title">
+          The fibre <em>remembers</em><br />the field.
+        </h2>
+        <p class="specimen__body">
+          Abacá grows beside the banana palm but is harvested for its
+          leaf-sheath alone. Stripped wet, sun-cured for three days, then graded
+          by sheen and length: the longest reserved for shawls, the shorter for
+          vessels, the dust spun into <em>sinamay</em>.
+        </p>
+        <dl class="dossier">
+          {
+            dossier.map(([k, v]) => (
+              <div class="dossier__row">
+                <dt class="mono">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── MARQUEE ─────────── -->
+  <div aria-hidden="true" class="marquee">
+    <div class="marquee__track">
+      {
+        Array.from({ length: 3 }).map(() => (
+          <div class="marquee__row">
+            {marqueeWords.map((w) => (
+              <>
+                <span class="marquee__word">{w}</span>
+                <span class="marquee__dot">✦</span>
+              </>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ─────────── LOOKBOOK (horizontal scroll) ─────────── -->
+  <section class="lookbook" id="lookbook">
+    <div class="lookbook__head">
+      <span class="mono">N° 04 — Lookbook</span>
+      <h2 class="lookbook__title"><em>Six</em> plates from the season.</h2>
+      <p class="lookbook__sub mono">Scroll →</p>
+    </div>
+
+    <div class="lookbook__rail" id="lookbook-rail">
+      {
+        lookbook.map((p, i) => (
+          <figure class="plate" data-cursor="zoom">
+            <div class="plate__frame">
+              <Image
+                alt={p.title}
+                class="plate__img"
+                decoding="async"
+                loading="lazy"
+                sizes="(min-width: 1024px) 38vw, 80vw"
+                src={p.src}
+                widths={[480, 720, 960]}
+              />
+              <span class="plate__corner plate__corner--tl" />
+              <span class="plate__corner plate__corner--tr" />
+              <span class="plate__corner plate__corner--bl" />
+              <span class="plate__corner plate__corner--br" />
+            </div>
+            <figcaption class="plate__cap">
+              <span class="plate__plate mono">{p.plate}</span>
+              <h3 class="plate__title">{p.title}</h3>
+              <span class="plate__note mono">{p.note}</span>
+              <span class="plate__year mono">{p.year}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ─────────── HERITAGE QUOTE ─────────── -->
+  <section class="heritage">
+    <div class="heritage__grid">
+      <blockquote class="heritage__quote">
+        <span aria-hidden="true" class="quote-mark">“</span>
+        We do not <em>make</em> the cloth. <br />The cloth remembers the <em
+          >hand</em
+        >,<br /> and the hand remembers <em>the field</em>.
+      </blockquote>
+      <div class="heritage__attribution mono">
+        — Lola Cresencia, master weaver<br />Banilad, Cebu · 1942 — present
+      </div>
+      <div class="heritage__photo">
+        <Image
+          alt="Master weaver portrait"
+          class="heritage__img"
+          decoding="async"
+          loading="lazy"
+          sizes="(min-width: 1024px) 36vw, 80vw"
+          src={ourStory}
+          widths={[480, 720, 960]}
+        />
+      </div>
+      <div class="heritage__side">
+        <span class="mono heritage__side-num">N° 05</span>
+        <span class="vrt mono">— Heritage —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── ATELIER POSTCARD ─────────── -->
+  <section class="postcard" id="visit">
+    <div class="postcard__card">
+      <div class="postcard__left">
+        <span class="mono postcard__stamp">N° 06 — Visit</span>
+        <h2 class="postcard__title"><em>By appointment</em><br />only.</h2>
+        <p class="postcard__body">
+          The atelier opens twice weekly, by letter or telephone, two to three
+          weeks ahead. There is no walk-in. There is, instead, a quiet
+          courtyard, three looms, a kettle of <em>salabat</em>, and however long
+          the afternoon allows.
+        </p>
+        <div class="postcard__meta">
+          <div>
+            <span class="mono">Address</span><span
+              >Area 77 · P. Remedio Street, Banilad, Mandaue City, Cebu</span>
+          </div>
+          <div>
+            <span class="mono">Hours</span><span
+              >08:00 — 17:00 PST · Tue & Thu</span>
+          </div>
+          <div><span class="mono">Wire</span><span>+63 32 520-9523</span></div>
+          <div>
+            <span class="mono">Post</span><span>atelier@floreia.com</span>
+          </div>
+        </div>
+        <a class="postcard__cta" href="mailto:atelier@floreia.com"
+          ><span>Request a visit</span><span class="postcard__cta-arrow">→</span
+          ></a
+        >
+      </div>
+      <div class="postcard__right" data-cursor="zoom">
+        <Image
+          alt="Floreia showroom courtyard"
+          class="postcard__img"
+          decoding="async"
+          loading="lazy"
+          sizes="(min-width: 1024px) 44vw, 100vw"
+          src={visitImage}
+          widths={[640, 960, 1280]}
+        />
+        <div class="postcard__compass">
+          <svg
+            aria-hidden="true"             viewBox="0 0 100 100"             xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              fill="none"               r="48"
+              stroke="currentColor"
+              stroke-width="0.8"></circle>
+            <circle
+              cx="50"
+              cy="50"
+              fill="none"               r="36"
+              stroke="currentColor"
+              stroke-dasharray="1 3"               stroke-width="0.4"></circle>
+            <path d="M50 8 L54 50 L50 92 L46 50 Z" fill="currentColor"></path>
+            <text
+              fill="currentColor"               font-size="6"               text-anchor="middle"               x="50"               y="6">N</text
+            >
+          </svg>
+          <span class="mono">10.3326°N · 123.9405°E</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FOOTER ─────────── -->
+  <footer class="foot">
+    <div class="foot__grid">
+      <div class="foot__col foot__col--brand">
+        <span class="foot__brand">Floreia</span>
+        <span class="mono foot__brand-sub">Atelier of abacá · Cebu, PH</span>
+        <p class="foot__addr">
+          Area 77 — P. Remedio Street<br />Banilad, Mandaue City<br />Cebu,
+          Philippines 6014
+        </p>
+      </div>
+      <div class="foot__col">
+        <h4 class="mono foot__h">Catalog</h4>
+        <a href="#manifesto">N° 02 — Manifesto</a>
+        <a href="#specimen">N° 03 — Specimen</a>
+        <a href="#lookbook">N° 04 — Lookbook</a>
+        <a href="#visit">N° 06 — Visit</a>
+      </div>
+      <div class="foot__col">
+        <h4 class="mono foot__h">Correspondence</h4>
+        <a href="mailto:atelier@floreia.com">atelier@floreia.com</a>
+        <a href="tel:+63325209523">+63 32 520-9523</a>
+        <a
+          href="https://www.instagram.com/floreiafashion/"
+          rel="noopener noreferrer"
+          target="_blank">Instagram ↗</a
+        >
+        <a
+          href="https://www.facebook.com/floreiafashion/"
+          rel="noopener noreferrer"
+          target="_blank">Facebook ↗</a
+        >
+      </div>
+      <div class="foot__col foot__col--colophon">
+        <h4 class="mono foot__h">Colophon</h4>
+        <p class="foot__colo">
+          Set in <em>Fraunces</em> &amp; <em>DM Mono</em>. Hand-bound by the
+          atelier. Printed on bone stock, MMXXVI.
+        </p>
+      </div>
+    </div>
+    <div class="foot__rule">
+      <span class="mono">© Floreia MMXXII—MMXXVI</span>
+      <span class="rule-line"></span>
+      <span class="mono">Fin.</span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      // Hero crossfade
+      const slides = document.querySelectorAll(".hero__slide");
+      if (slides.length > 0) {
+        let cur = 0;
+        let timer = setInterval(() => {
+          slides[cur].style.opacity = "0";
+          cur = (cur + 1) % slides.length;
+          slides[cur].style.opacity = "1";
+          const rail = document.querySelector(".hero__rail-num");
+          if (rail)
+            rail.textContent =
+              String(cur + 1).padStart(2, "0") +
+              " / " +
+              String(slides.length).padStart(2, "0");
+        }, 6000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) clearInterval(timer);
+        });
+      }
+
+      // Cursor disc
+      const disc = document.getElementById("cursor-disc");
+      const zones = document.querySelectorAll('[data-cursor="zoom"]');
+      let active = false;
+      if (disc) {
+        const onMove = (e) => {
+          disc.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(${active ? 1 : 0})`;
+        };
+        window.addEventListener("mousemove", onMove, { passive: true });
+        zones.forEach((z) => {
+          z.addEventListener("mouseenter", () => {
+            active = true;
+            disc.style.opacity = "1";
+          });
+          z.addEventListener("mouseleave", () => {
+            active = false;
+            disc.style.opacity = "0";
+          });
+        });
+      }
+
+      // Lookbook horizontal wheel
+      const rail = document.getElementById("lookbook-rail");
+      if (rail) {
+        rail.addEventListener(
+          "wheel",
+          (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              rail.scrollLeft += e.deltaY;
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+      }
+
+      // Reveal on scroll
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document
+        .querySelectorAll(
+          ".manifesto, .specimen, .lookbook, .heritage, .postcard"
+        )
+        .forEach((el) => io.observe(el));
+    })();
+  </script>
+
+  <style is:global>
+    :root {
+      --bone: #f1ead8;
+      --bone-2: #e8dec7;
+      --linen: #efe5cf;
+      --ink: #141311;
+      --ink-2: #2a2722;
+      --ochre: #b8853b;
+      --ochre-deep: #8e5e1f;
+      --sage: #5e6b4f;
+      --moss: #1c2a1f;
+      --rust: #8a3a1f;
+      --rule: rgba(20, 19, 17, 0.16);
+    }
+
+    .font-display {
+      font-family: var(--font-fraunces), Georgia, serif;
+    }
+    .bg-bone {
+      background: var(--bone);
+    }
+    .text-ink {
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--font-fraunces), Georgia, serif;
+      font-feature-settings: "ss01", "kern", "liga";
+      color: var(--ink);
+      background: var(--bone);
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    em {
+      font-family: var(--font-newsreader), var(--font-fraunces), Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      mix-blend-mode: multiply;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* Cursor disc */
+    .cursor-disc {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      pointer-events: none;
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: var(--ochre);
+      color: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-dm-mono), monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transform: translate(-50%, -50%) scale(0);
+      transition:
+        transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        opacity 200ms ease;
+      opacity: 0;
+      mix-blend-mode: multiply;
+    }
+    @media (hover: none) {
+      .cursor-disc {
+        display: none;
+      }
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 22px 32px;
+      background: color-mix(in srgb, var(--bone) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar__cell--center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .topbar__cell--right {
+      justify-self: end;
+    }
+    .brandmark {
+      font-family: var(--font-fraunces), serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      font-variation-settings: "opsz" 144;
+    }
+    .brandmark__sub {
+      color: var(--ochre-deep);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 92dvh;
+      padding: 0 32px 32px;
+      display: grid;
+      grid-template-rows: 1fr;
+    }
+    .hero__stage {
+      position: absolute;
+      inset: 80px 32px 32px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+    .hero__slide {
+      position: absolute;
+      inset: 0;
+      transition: opacity 1100ms ease;
+    }
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenburns 18s ease-in-out infinite alternate;
+      filter: saturate(0.92) contrast(1.02);
+    }
+    @keyframes kenburns {
+      from {
+        transform: scale(1.05) translate(0, 0);
+      }
+      to {
+        transform: scale(1.12) translate(-1%, 1%);
+      }
+    }
+    .hero__vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(20, 19, 17, 0.05) 0%,
+          rgba(20, 19, 17, 0) 30%,
+          rgba(20, 19, 17, 0.45) 100%
+        ),
+        radial-gradient(
+          120% 80% at 70% 40%,
+          rgba(20, 19, 17, 0) 0%,
+          rgba(20, 19, 17, 0.35) 100%
+        );
+    }
+
+    .hero__rail {
+      position: absolute;
+      top: 96px;
+      left: 56px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--bone);
+    }
+    .hero__rail-bar {
+      width: 1px;
+      height: 120px;
+      background: rgba(241, 234, 216, 0.55);
+    }
+    .hero__rail-num,
+    .hero__rail-lbl {
+      color: var(--bone);
+    }
+
+    .hero__copy {
+      position: relative;
+      z-index: 4;
+      align-self: end;
+      justify-self: start;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 24px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .hero__overline {
+      color: var(--bone);
+      max-width: 480px;
+      line-height: 1.7;
+      text-transform: none;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .hero__title {
+      color: var(--bone);
+      font-family: var(--font-fraunces), serif;
+      font-weight: 300;
+      font-variation-settings:
+        "opsz" 144,
+        "SOFT" 50;
+      font-size: clamp(64px, 13vw, 220px);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 28px;
+      margin: 0;
+    }
+    .hero__word {
+      display: inline-flex;
+    }
+    .hero__word--italic {
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-weight: 300;
+    }
+    .hero__amp {
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      color: var(--ochre);
+      font-size: 0.7em;
+    }
+    .hero__word .r {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.4em);
+      animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards;
+    }
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero__signature {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--bone);
+    }
+    .hero__signature .mono {
+      color: var(--bone);
+      opacity: 0.85;
+    }
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 22px;
+      border: 1px solid rgba(241, 234, 216, 0.45);
+      color: var(--bone);
+      text-decoration: none;
+      font-family: var(--font-dm-mono), monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition:
+        background 240ms ease,
+        color 240ms ease,
+        border-color 240ms ease;
+    }
+    .hero__cta:hover {
+      background: var(--ochre);
+      color: var(--ink);
+      border-color: var(--ochre);
+    }
+    .hero__cta-arrow {
+      display: inline-block;
+      transition: transform 300ms ease;
+    }
+    .hero__cta:hover .hero__cta-arrow {
+      transform: translateY(3px);
+    }
+
+    .hero__sidetag {
+      position: absolute;
+      right: 56px;
+      top: 50%;
+      z-index: 5;
+      transform: rotate(90deg) translate(50%, 0);
+      transform-origin: right top;
+      display: flex;
+      gap: 36px;
+      color: var(--bone);
+    }
+    @media (max-width: 900px) {
+      .hero__rail {
+        left: 24px;
+        top: 72px;
+      }
+      .hero__sidetag {
+        display: none;
+      }
+      .hero__copy {
+        padding: 0 0 36px;
+      }
+    }
+
+    /* RULES */
+    .rule-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .manifesto__rule,
+    .foot__rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* MANIFESTO */
+    .manifesto {
+      padding: 96px 32px 120px;
+      max-width: 1280px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 800ms ease,
+        transform 800ms ease;
+    }
+    .manifesto.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .manifesto__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      margin-top: 48px;
+    }
+    .manifesto__copy {
+      max-width: 56ch;
+    }
+    .manifesto__lede {
+      font-size: clamp(22px, 2.1vw, 30px);
+      line-height: 1.45;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variation-settings: "opsz" 144;
+    }
+    .manifesto__body {
+      margin-top: 28px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .dropcap {
+      float: left;
+      font-size: 6.4em;
+      line-height: 0.82;
+      padding: 6px 14px 0 0;
+      font-weight: 500;
+      color: var(--ochre);
+      font-style: normal;
+      font-variation-settings: "opsz" 144;
+    }
+    .manifesto__index {
+      border-left: 1px solid var(--rule);
+      padding-left: 32px;
+    }
+    .manifesto__index-title {
+      color: var(--ochre-deep);
+      margin: 0 0 24px;
+    }
+    .manifesto__index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .idx {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      row-gap: 4px;
+      column-gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dotted var(--rule);
+    }
+    .idx__n {
+      grid-row: 1 / span 2;
+      align-self: start;
+      color: var(--ochre);
+      font-size: 11px;
+    }
+    .idx__label {
+      font-size: 19px;
+      font-weight: 500;
+      font-variation-settings: "opsz" 144;
+    }
+    .idx__year {
+      grid-row: 1;
+      align-self: center;
+      color: var(--sage);
+    }
+    .idx__sub {
+      grid-column: 2 / span 2;
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    @media (max-width: 900px) {
+      .manifesto__grid {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+      .manifesto__index {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding: 32px 0 0;
+      }
+    }
+
+    /* SPECIMEN */
+    .specimen {
+      padding: 0 32px 120px;
+      max-width: 1280px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 800ms ease,
+        transform 800ms ease;
+    }
+    .specimen.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .specimen__grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .specimen__photo {
+      position: relative;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+    .specimen__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.05);
+    }
+    .specimen__plate {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      color: var(--bone);
+      background: rgba(20, 19, 17, 0.55);
+      padding: 6px 10px;
+    }
+
+    .callout {
+      position: absolute;
+      transform: translate(0, 0);
+      pointer-events: none;
+    }
+    .callout__dot {
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--ochre);
+      box-shadow: 0 0 0 3px rgba(184, 133, 59, 0.25);
+    }
+    .callout__line {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 64px;
+      height: 1px;
+      background: var(--ochre);
+    }
+    .callout__chip {
+      position: absolute;
+      left: 70px;
+      top: -6px;
+      white-space: nowrap;
+      background: var(--bone);
+      color: var(--ink);
+      padding: 6px 8px;
+      border: 1px solid var(--rule);
+    }
+    .callout__chip span {
+      color: var(--ochre);
+      margin-right: 6px;
+    }
+
+    .specimen__notes {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      justify-content: center;
+      padding-left: 8px;
+      border-left: 1px solid var(--rule);
+    }
+    .specimen__eyebrow {
+      color: var(--ochre-deep);
+    }
+    .specimen__title {
+      font-size: clamp(36px, 4.2vw, 64px);
+      line-height: 1;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+      margin: 0;
+      font-variation-settings: "opsz" 144;
+    }
+    .specimen__body {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 38ch;
+    }
+
+    .dossier {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      margin: 4px 0 0;
+    }
+    .dossier__row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-top: 1px dotted var(--rule);
+    }
+    .dossier__row:last-child {
+      border-bottom: 1px dotted var(--rule);
+    }
+    .dossier dt {
+      color: var(--sage);
+    }
+    .dossier dd {
+      margin: 0;
+      font-size: 15px;
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+    }
+
+    @media (max-width: 900px) {
+      .specimen__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .specimen__notes {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    /* MARQUEE */
+    .marquee {
+      background: var(--moss);
+      color: var(--bone);
+      padding: 28px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .marquee__track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: scroll 38s linear infinite;
+    }
+    .marquee__row {
+      display: flex;
+      gap: 36px;
+      padding-right: 36px;
+      align-items: center;
+    }
+    .marquee__word {
+      font-family: var(--font-fraunces), serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--bone);
+    }
+    .marquee__row:nth-child(odd) .marquee__word:nth-child(odd) {
+      color: var(--ochre);
+    }
+    .marquee__dot {
+      color: var(--ochre);
+      font-size: 18px;
+    }
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-33.333%);
+      }
+    }
+
+    /* LOOKBOOK */
+    .lookbook {
+      padding: 120px 0 96px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 800ms ease,
+        transform 800ms ease;
+    }
+    .lookbook.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .lookbook__head {
+      max-width: 1280px;
+      margin: 0 auto 56px;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 24px;
+    }
+    .lookbook__head .mono:first-child {
+      color: var(--ochre-deep);
+    }
+    .lookbook__title {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      font-size: clamp(40px, 6vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      font-weight: 300;
+      margin: 16px 0 0;
+      font-variation-settings: "opsz" 144;
+    }
+    .lookbook__sub {
+      grid-row: 1;
+      justify-self: end;
+      color: var(--sage);
+    }
+
+    .lookbook__rail {
+      display: flex;
+      gap: 48px;
+      overflow-x: auto;
+      padding: 0 32px 32px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .lookbook__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .plate {
+      flex: 0 0 auto;
+      width: clamp(280px, 38vw, 480px);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .plate__frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--linen);
+      border: 1px solid var(--rule);
+    }
+    .plate__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      filter: saturate(0.9);
+    }
+    .plate:hover .plate__img {
+      transform: scale(1.06);
+    }
+    .plate__corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--ochre);
+    }
+    .plate__corner--tl {
+      top: 8px;
+      left: 8px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+    .plate__corner--tr {
+      top: 8px;
+      right: 8px;
+      border-left: 0;
+      border-bottom: 0;
+    }
+    .plate__corner--bl {
+      bottom: 8px;
+      left: 8px;
+      border-right: 0;
+      border-top: 0;
+    }
+    .plate__corner--br {
+      bottom: 8px;
+      right: 8px;
+      border-left: 0;
+      border-top: 0;
+    }
+
+    .plate__cap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+    }
+    .plate__plate {
+      grid-column: 1;
+      color: var(--ochre-deep);
+    }
+    .plate__year {
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--sage);
+    }
+    .plate__title {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 400;
+      font-variation-settings: "opsz" 144;
+    }
+    .plate__note {
+      grid-column: 1 / -1;
+      color: var(--ink-2);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-family: var(--font-newsreader), serif;
+      font-size: 13px;
+    }
+
+    /* HERITAGE */
+    .heritage {
+      padding: 120px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 800ms ease,
+        transform 800ms ease;
+    }
+    .heritage.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .heritage__grid {
+      display: grid;
+      grid-template-columns: 56px 1fr 360px;
+      grid-template-rows: auto auto;
+      gap: 48px 56px;
+      align-items: start;
+    }
+    .heritage__side {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      padding-top: 12px;
+      border-right: 1px solid var(--rule);
+    }
+    .heritage__side-num {
+      color: var(--ochre);
+    }
+    .vrt {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: var(--sage);
+      letter-spacing: 0.4em;
+    }
+
+    .heritage__quote {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: clamp(36px, 4.6vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 300;
+      font-variation-settings: "opsz" 144;
+      position: relative;
+    }
+    .quote-mark {
+      color: var(--ochre);
+      font-style: italic;
+      margin-right: 4px;
+    }
+    .heritage__attribution {
+      grid-column: 2;
+      grid-row: 2;
+      color: var(--sage);
+      max-width: 36ch;
+      line-height: 1.8;
+    }
+
+    .heritage__photo {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      aspect-ratio: 3 / 4;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      align-self: start;
+    }
+    .heritage__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .heritage__grid {
+        grid-template-columns: 1fr;
+      }
+      .heritage__side {
+        display: none;
+      }
+      .heritage__quote,
+      .heritage__attribution,
+      .heritage__photo {
+        grid-column: 1;
+      }
+      .heritage__photo {
+        grid-row: 3;
+        max-width: 320px;
+      }
+    }
+
+    /* POSTCARD */
+    .postcard {
+      padding: 32px 32px 120px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 800ms ease,
+        transform 800ms ease;
+    }
+    .postcard.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    .postcard__card {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      box-shadow: 0 30px 80px -40px rgba(20, 19, 17, 0.35);
+    }
+    .postcard__left {
+      padding: 56px 56px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border-right: 1px dashed var(--rule);
+      position: relative;
+    }
+    .postcard__left::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: 0;
+      bottom: 0;
+      width: 11px;
+      background: radial-gradient(
+        circle at center,
+        var(--bone) 4px,
+        transparent 4.5px
+      );
+      background-size: 11px 18px;
+      background-repeat: repeat-y;
+      background-position: center;
+    }
+    .postcard__stamp {
+      color: var(--ochre-deep);
+    }
+    .postcard__title {
+      font-size: clamp(42px, 5vw, 78px);
+      line-height: 0.96;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144;
+    }
+    .postcard__body {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 42ch;
+    }
+    .postcard__meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 24px;
+      margin-top: 8px;
+    }
+    .postcard__meta > div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 0;
+      border-top: 1px dotted var(--rule);
+    }
+    .postcard__meta .mono {
+      color: var(--sage);
+    }
+    .postcard__meta > div > span:last-child {
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    .postcard__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      align-self: flex-start;
+      padding: 14px 22px;
+      background: var(--ink);
+      color: var(--bone);
+      text-decoration: none;
+      font-family: var(--font-dm-mono), monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition:
+        background 240ms ease,
+        color 240ms ease;
+    }
+    .postcard__cta:hover {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+    .postcard__cta-arrow {
+      transition: transform 240ms ease;
+    }
+    .postcard__cta:hover .postcard__cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .postcard__right {
+      position: relative;
+      overflow: hidden;
+      min-height: 540px;
+    }
+    .postcard__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.9);
+    }
+    .postcard__compass {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      color: var(--bone);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .postcard__compass svg {
+      width: 72px;
+      height: 72px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 900px) {
+      .postcard__card {
+        grid-template-columns: 1fr;
+      }
+      .postcard__left {
+        border-right: 0;
+        border-bottom: 1px dashed var(--rule);
+      }
+      .postcard__left::before {
+        display: none;
+      }
+      .postcard__right {
+        min-height: 320px;
+      }
+    }
+
+    /* FOOTER */
+    .foot {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 96px 32px 40px;
+    }
+    .foot__grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(241, 234, 216, 0.16);
+    }
+    .foot__col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .foot__brand {
+      font-size: 40px;
+      font-weight: 400;
+      font-variation-settings: "opsz" 144;
+      letter-spacing: 0.02em;
+    }
+    .foot__brand-sub {
+      color: var(--ochre);
+    }
+    .foot__addr {
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(241, 234, 216, 0.78);
+      line-height: 1.8;
+      margin: 12px 0 0;
+    }
+    .foot__h {
+      color: var(--ochre);
+      margin: 0 0 4px;
+    }
+    .foot__col a {
+      color: rgba(241, 234, 216, 0.86);
+      text-decoration: none;
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-size: 15px;
+      transition: color 200ms ease;
+    }
+    .foot__col a:hover {
+      color: var(--ochre);
+    }
+    .foot__colo {
+      font-family: var(--font-newsreader), serif;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(241, 234, 216, 0.78);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .foot__rule {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .foot__rule .rule-line {
+      background: rgba(241, 234, 216, 0.18);
+    }
+    .foot__rule .mono {
+      color: rgba(241, 234, 216, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .foot__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+    @media (max-width: 560px) {
+      .foot__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hero__img,
+      .hero__word .r,
+      .marquee__track,
+      .plate__img {
+        animation: none !important;
+        transition: none !important;
+      }
+      .manifesto,
+      .specimen,
+      .lookbook,
+      .heritage,
+      .postcard {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</BaseLayout>

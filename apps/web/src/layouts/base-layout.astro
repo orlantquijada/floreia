@@ -1,6 +1,12 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
+
+type Props = { title?: string; bodyClass?: string };
+const {
+  title = "Floreia — Sustainable Abaca Fiber Craft",
+  bodyClass = "text-body bg-white font-sans",
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -11,9 +17,10 @@ import "../styles/global.css";
     <meta content="width=device-width" name="viewport" />
     <meta content={Astro.generator} name="generator" />
     <Font cssVariable="--font-jost" preload />
-    <title>Floreia — Sustainable Abaca Fiber Craft</title>
+    <slot name="head" />
+    <title>{title}</title>
   </head>
-  <body class="text-body bg-white font-sans">
+  <body class:list={bodyClass}>
     <slot />
   </body>
 </html>

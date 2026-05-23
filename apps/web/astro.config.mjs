@@ -17,5 +17,26 @@ export default defineConfig({
       name: "Jost",
       cssVariable: "--font-jost",
     },
+    {
+      provider: fontProviders.google(),
+      name: "Fraunces",
+      cssVariable: "--font-fraunces",
+      weights: ["300", "400", "500", "600", "700"],
+      styles: ["normal", "italic"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "DM Mono",
+      cssVariable: "--font-dm-mono",
+      weights: ["300", "400", "500"],
+      styles: ["normal"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Newsreader",
+      cssVariable: "--font-newsreader",
+      weights: ["300", "400"],
+      styles: ["italic"],
+    },
   ],
 });
