@@ -9,4 +9,6 @@
   --color-white: #fff;
   --color-shade: #f8f8f8;
   --color-subtle: #eee;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-serif: var(--font-jost), serif;
 }
