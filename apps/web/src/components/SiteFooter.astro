@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import goldLogo from "../assets/images/floreia-gold.png";
+
 type Column = { title: string; links: { label: string; href: string }[] };
 
 const footerColumns: Column[] = [
@@ -36,14 +39,14 @@ const footerAddress = [
     class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-20 text-center md:grid-cols-4"
   >
     <div>
-      <img
+      <Image
         alt="Floreia"
         class="mx-auto mb-6"
         decoding="async"
-        height={113}
         loading="lazy"
-        src="/images/floreia-gold.png"
-        width={186}
+        sizes="186px"
+        src={goldLogo}
+        widths={[186, 372]}
       />
       <address class="text-shade/90 space-y-1 text-sm leading-7 not-italic">
         {footerAddress.map((line) => <p>{line}</p>)}

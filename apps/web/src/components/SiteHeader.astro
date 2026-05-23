@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../assets/images/floreia-green-logo.png";
+
 type NavLink = { label: string; href: string };
 
 const navLinks: NavLink[] = [
@@ -48,15 +51,15 @@ const navLinks: NavLink[] = [
 
     <div class="flex justify-center">
       <a aria-label="Floreia home" href="/" rel="home">
-        <img
+        <Image
           alt="Floreia"
           class="h-12 w-auto md:h-14"
           decoding="sync"
           fetchpriority="high"
-          height={120}
           loading="eager"
-          src="/images/floreia-green-logo.png"
-          width={500}
+          sizes="(min-width: 768px) 280px, 240px"
+          src={logo}
+          widths={[200, 400, 600]}
         />
       </a>
     </div>

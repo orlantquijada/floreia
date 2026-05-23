@@ -1,14 +1,20 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import Section from "../Section.astro";
+import materialInnovation from "../../assets/images/material-innovation.jpg";
+import ourStory from "../../assets/images/our-story.jpg";
+import tableAccessories from "../../assets/images/table-accessories.jpg";
+import bridalSet from "../../assets/images/bridal-set.jpg";
+import ourFavorites from "../../assets/images/our-favorites.jpg";
+import dividers from "../../assets/images/dividers.jpg";
 
 type Banner = {
   title: string;
   cta: string;
   href: string;
-  src: string;
+  src: ImageMetadata;
   alt: string;
-  width: number;
-  height: number;
 };
 
 const leftColumn: Banner[] = [
@@ -16,37 +22,29 @@ const leftColumn: Banner[] = [
     title: "Material Innovation",
     cta: "Read More",
     href: "#material-innovation",
-    src: "/images/material-innovation.jpg",
+    src: materialInnovation,
     alt: "Floreia material innovation",
-    width: 2560,
-    height: 1830,
   },
   {
     title: "Our Story",
     cta: "Read More",
     href: "#our-story",
-    src: "/images/our-story.jpg",
+    src: ourStory,
     alt: "Floreia our story",
-    width: 2560,
-    height: 1707,
   },
   {
     title: "Table Accessories",
     cta: "View More",
     href: "#",
-    src: "/images/table-accessories.jpg",
+    src: tableAccessories,
     alt: "Floreia table accessories",
-    width: 2010,
-    height: 1440,
   },
   {
     title: "Bridal Set",
     cta: "View More",
     href: "#",
-    src: "/images/bridal-set.jpg",
+    src: bridalSet,
     alt: "Floreia bridal set",
-    width: 2560,
-    height: 1955,
   },
 ];
 
@@ -55,21 +53,20 @@ const rightColumn: Banner[] = [
     title: "Our Favorites",
     cta: "Read More",
     href: "#",
-    src: "/images/our-favorites.jpg",
+    src: ourFavorites,
     alt: "Floreia fashion accessories",
-    width: 1698,
-    height: 1989,
   },
   {
     title: "Dividers",
     cta: "View More",
     href: "#",
-    src: "/images/dividers.jpg",
+    src: dividers,
     alt: "Floreia dividers",
-    width: 1707,
-    height: 2560,
   },
 ];
+
+const imgWidths = [400, 640, 960, 1280];
+const imgSizes = "(min-width: 768px) 50vw, 100vw";
 ---
 
 <Section bg="white">
@@ -80,16 +77,16 @@ const rightColumn: Banner[] = [
           <a
             class="group relative block overflow-hidden"
             href={banner.href}
-            style={`aspect-ratio: ${banner.width} / ${banner.height}`}
+            style={`aspect-ratio: ${banner.src.width} / ${banner.src.height}`}
           >
-            <img
+            <Image
               alt={banner.alt}
               class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               decoding="async"
-              height={banner.height}
               loading="lazy"
+              sizes={imgSizes}
               src={banner.src}
-              width={banner.width}
+              widths={imgWidths}
             />
             <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/25 text-center">
               <h2 class="mb-6 font-serif text-3xl tracking-widest text-white uppercase md:text-4xl">
@@ -110,16 +107,16 @@ const rightColumn: Banner[] = [
           <a
             class="group relative block flex-1 overflow-hidden"
             href={banner.href}
-            style={`aspect-ratio: ${banner.width} / ${banner.height}`}
+            style={`aspect-ratio: ${banner.src.width} / ${banner.src.height}`}
           >
-            <img
+            <Image
               alt={banner.alt}
               class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               decoding="async"
-              height={banner.height}
               loading="lazy"
+              sizes={imgSizes}
               src={banner.src}
-              width={banner.width}
+              widths={imgWidths}
             />
             <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/25 text-center">
               <h2 class="mb-6 font-serif text-3xl tracking-widest text-white uppercase md:text-4xl">

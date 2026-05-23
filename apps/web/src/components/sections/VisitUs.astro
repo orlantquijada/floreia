@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Section from "../Section.astro";
+import visitImage from "../../assets/images/visit-us.jpg";
 ---
 
 <Section bg="white" id="visit">
@@ -17,13 +19,13 @@ import Section from "../Section.astro";
     </p>
   </div>
 
-  <img
+  <Image
     alt="Floreia showroom"
     class="h-auto w-full"
     decoding="async"
-    height={1513}
     loading="lazy"
-    src="/images/visit-us.jpg"
-    width={2560}
+    sizes="(min-width: 1280px) 1280px, 100vw"
+    src={visitImage}
+    widths={[640, 960, 1280, 1920]}
   />
 </Section>
