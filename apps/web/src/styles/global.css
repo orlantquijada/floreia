@@ -1,1 +1,12 @@
-@import url("tailwindcss");
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #b9a16b;
+  --color-dark: #282828;
+  --color-forest: #19322f;
+  --color-body: #686868;
+  --color-muted: #777;
+  --color-white: #fff;
+  --color-shade: #f8f8f8;
+  --color-subtle: #eee;
+}
